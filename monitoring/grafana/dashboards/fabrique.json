@@ -1,0 +1,163 @@
+{
+  "uid": "fabrique-s8",
+  "title": "Fabrique leaf-spine",
+  "tags": [
+    "S8"
+  ],
+  "schemaVersion": 39,
+  "refresh": "1s",
+  "time": {
+    "from": "now-3m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "5s",
+      "10s"
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Trafic émis par chaque spine (ECMP : le trafic est réparti sur les deux)",
+      "description": "Somme des 4 ports vers les leaf. Panne de spine1 : sa courbe tombe à 0, spine2 prend tout.",
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "sum by (switch) (rate(node_network_transmit_bytes_total{switch=~\"spine.*\", device=~\"eth[1-4]\"}[5s])) * 8",
+          "legendFormat": "{{switch}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Liens montants de leaf1 (eth1 vers spine1, eth2 vers spine2)",
+      "description": "Les deux chemins ECMP de leaf1.",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 0,
+        "y": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "rate(node_network_transmit_bytes_total{switch=\"leaf1\", device=~\"eth[12]\"}[5s]) * 8",
+          "legendFormat": "leaf1 {{device}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Les 8 liens spine vers leaf",
+      "description": "spineN ethM = lien vers leafM. Aucun lien bloqué, contrairement à STP.",
+      "gridPos": {
+        "h": 10,
+        "w": 12,
+        "x": 12,
+        "y": 10
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bps",
+          "min": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 10
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prom"
+          },
+          "expr": "rate(node_network_transmit_bytes_total{switch=~\"spine.*\", device=~\"eth[1-4]\"}[5s]) * 8",
+          "legendFormat": "{{switch}} {{device}}"
+        }
+      ]
+    }
+  ]
+}
