@@ -43,7 +43,7 @@ bash scripts/verif_evpn.sh         # doit finir par « tests OK : 15 / 15 »
 bash scripts/demo_s8.sh            # répétition à blanc : vérifier le VERDICT vert
 ```
 
-Optionnel (non testé) : `bash monitoring/start.sh`, puis ouvrir http://localhost:3000. Si le script n'affiche pas
+Optionnel : `bash monitoring/start.sh`, puis ouvrir http://localhost:3000. Si le script n'affiche pas
 « 6 / 6 », ne pas l'utiliser : la démonstration n'en dépend pas.
 
 ## 3. Le pitch (~6 min)
@@ -71,7 +71,7 @@ Optionnel (non testé) : `bash monitoring/start.sh`, puis ouvrir http://localhos
 5. **La démonstration** (partie 4).
 6. **Les limites, dites avant qu'on les demande.**
    « Pas de VRRP dans A. Un leaf en panne isole ses serveurs, faute de double raccordement (ESI). La tempête n'a pas
-   été mesurée dans B. La supervision Grafana est préparée mais pas finalisée. »
+   été mesurée dans B. »
 
 ## 4. La démonstration en direct (~3 min)
 

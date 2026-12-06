@@ -11,8 +11,7 @@
 # Les exporteurs vivent dans l'espace réseau des commutateurs : après un redéploiement du lab, relancer ce script.
 #
 # Aucun montage de fichier (docker cp à la place), pour marcher aussi sous Windows (Git Bash + Docker Desktop).
-# ETAT : écrit mais PAS ENCORE TESTE (disque plein sur la machine de test). A valider avant la démonstration :
-# bash monitoring/start.sh doit afficher « cibles joignables : 6 / 6 ».
+# ETAT : testé. bash monitoring/start.sh doit afficher « cibles joignables : 6 / 6 ».
 export MSYS_NO_PATHCONV=1
 P=clab-dc-ls
 NOEUDS="spine1 spine2 leaf1 leaf2 leaf3 leaf4"

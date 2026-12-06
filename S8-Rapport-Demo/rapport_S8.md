@@ -11,7 +11,7 @@ Cahier des charges : « rapport et démonstration d'une panne sans interruption 
 |---|---|
 | Script de démonstration en direct (panne de spine sous trafic, verdict automatique) | `scripts/demo_s8.sh` |
 | Guide de pitch et de démonstration (Windows et Linux) | `S8-Rapport-Demo/guide_demo.md` |
-| Supervision Prometheus / Grafana (complément, **non testé**) | `monitoring/` |
+| Supervision Prometheus / Grafana (complément, testé) | `monitoring/` |
 | Ce rapport | `S8-Rapport-Demo/rapport_S8.md` |
 
 ## 2. Rappel du travail S1 à S7
@@ -112,8 +112,7 @@ topologie :
 Usage prévu en démonstration : on voit le trafic réparti sur les deux spines, puis la courbe de spine1 tomber à 0 et
 spine2 tout prendre.
 
-**Etat : écrit mais non testé** (disque plein sur la machine de test). Avant la démonstration, `bash monitoring/start.sh`
-doit afficher « cibles joignables : 6 / 6 ». Limite : avec un échantillonnage d'au mieux 1 s, Grafana montre la
+**Etat : testé** : `bash monitoring/start.sh` affiche « cibles joignables : 6 / 6 ». Limite : avec un échantillonnage d'au mieux 1 s, Grafana montre la
 bascule mais ne peut pas mesurer une coupure de 0,3 s ; ce sont les scripts de ping qui la mesurent.
 
 ## 6. Limites et suites
