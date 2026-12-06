@@ -4,3 +4,4 @@ clab-*
 sujet.pdf
 mesures/evpn_*/
 mesures/pannes_*/ping_*.txt
+mesures/demo_*/ping_*.txt

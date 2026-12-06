@@ -13,7 +13,7 @@ La conception complète (exigences, plans d'adressage, modélisation des flux) e
 - [Plan d'adressage](#plan-dadressage)
 - [Contenu du dépôt](#contenu-du-dépôt)
 - [Lancer les labs](#lancer-les-labs)
-- [Avancement, de S1 à S6](#avancement-de-s1-à-s6)
+- [Avancement, de S1 à S8](#avancement-de-s1-à-s8)
 - [Résultats](#résultats)
 - [Choix de mise en œuvre et écarts à la conception](#choix-de-mise-en-œuvre-et-écarts-à-la-conception)
 - [Reste à faire](#reste-à-faire)
@@ -97,6 +97,10 @@ scripts/
   mesures_ls.sh                S6  : débit, liens et MAC de B, mêmes flux qu'en S3
   pannes_ls.sh                 S6  : pannes de lien, de spine et de leaf, avec et sans BFD (B)
   mac_l2.sh                    S6  : MAC apprises sur A, pour la comparaison
+  demo_s8.sh                   S8  : démonstration en direct, panne de spine sous trafic, avec ou sans BFD (B)
+monitoring/                    S8  : supervision Prometheus / Grafana de B (start.sh / stop.sh), non testée
+S7-Wireshark-Analysis/         S7  : rapport d'analyse Wireshark
+S8-Rapport-Demo/               S8  : rapport final et guide de pitch / démonstration
 mesures/                       résultats des scripts (un dossier par lancement, horodaté)
 ```
 
@@ -122,12 +126,15 @@ bash scripts/verif_evpn.sh          # S5, doit afficher 15 / 15
 bash scripts/mobilite_ls.sh         # S6 (pas plus de 2 lancements en 3 min, voir plus bas)
 bash scripts/mesures_ls.sh          # S6, ~2 min
 bash scripts/pannes_ls.sh           # S6, ~15 min
+bash scripts/demo_s8.sh             # S8, ~1 min ; BFD=off bash scripts/demo_s8.sh pour le contraste
 containerlab destroy -t leaf_spine.clab.yml
 ```
 
+**Sous Windows** (Docker Desktop + Git Bash) : voir [S8-Rapport-Demo/guide_demo.md](S8-Rapport-Demo/guide_demo.md) ; containerlab y est lancé dans un conteneur. Testé pour l'architecture B.
+
 Chaque script écrit ses résultats dans un nouveau dossier `mesures/<nom>_<date>_<heure>/`. Les sorties de `verif_evpn.sh` (`mesures/evpn_*`) et les pings bruts de `pannes_ls.sh` ne sont pas versionnés : ils se régénèrent en relançant le script.
 
-## Avancement, de S1 à S6
+## Avancement, de S1 à S8
 
 | Semaine | Objectif du cahier des charges | Réalisé |
 |---|---|---|
@@ -137,8 +144,8 @@ Chaque script écrit ses résultats dans un nouveau dossier `mesures/<nom>_<date
 | **S4** | Boucle / tempête de diffusion et limites | `scripts/tempete_l2.sh` → `mesures/tempete_20261128_141736` |
 | **S5** | Migration : underlay eBGP + ECMP, VXLAN / EVPN (L2VNI), puis L3VNI et passerelle anycast | `leaf_spine.clab.yml`, `leaf_spine.sh`, `configs/` ; vérifié par `scripts/verif_evpn.sh` (15 / 15) |
 | **S6** | Mobilité d'un serveur, pannes de spine et de leaf, BFD, comparaison avec l'état initial | `scripts/mobilite_ls.sh`, `pannes_ls.sh`, `mesures_ls.sh`, `mac_l2.sh` → `mesures/mobilite_*`, `pannes_*`, `ls_*`, `mac_l2_*` |
-| S7 | Analyse Wireshark de l'encapsulation VXLAN et des routes EVPN, MTU | à faire |
-| S8 | Rapport, démonstration d'une panne sans interruption notable | à faire |
+| **S7** | Analyse Wireshark de l'encapsulation VXLAN et des routes EVPN, MTU | [S7-Wireshark-Analysis/rapport_S7_final.pdf](S7-Wireshark-Analysis/rapport_S7_final.pdf) |
+| **S8** | Rapport, démonstration d'une panne sans interruption notable | [S8-Rapport-Demo/rapport_S8.md](S8-Rapport-Demo/rapport_S8.md), `scripts/demo_s8.sh`, guide de pitch et de démonstration [S8-Rapport-Demo/guide_demo.md](S8-Rapport-Demo/guide_demo.md) |
 
 ## Résultats
 
@@ -249,8 +256,6 @@ Chaque panne dure 15 s, 3 essais par scénario, 5 flux mesurés en même temps. 
 
 ## Reste à faire
 
-- **S7** : analyse Wireshark de l'encapsulation VXLAN et des routes EVPN (types 2, 3 et 5), vérification de la MTU.
-- **S8** : rapport et démonstration d'une panne sans interruption notable.
-- Supervision Prometheus / Grafana (outil imposé par le cahier des charges).
+- Supervision Prometheus / Grafana (outil imposé par le cahier des charges) : `monitoring/` est écrit mais pas encore testé.
 - Tempête de diffusion dans B, pour compléter la comparaison avec A (conception, section 5.6).
 - Bascule automatique de la passerelle dans A (démon VRRP).

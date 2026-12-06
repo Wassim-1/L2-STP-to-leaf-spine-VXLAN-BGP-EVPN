@@ -1,0 +1,11 @@
+# généré par monitoring/start.sh
+global: { scrape_interval: 1s, scrape_timeout: 1s }
+scrape_configs:
+  - job_name: fabrique
+    static_configs:
+      - { targets: [ 'clab-dc-ls-spine1:9100' ], labels: { switch: 'spine1' } }
+      - { targets: [ 'clab-dc-ls-spine2:9100' ], labels: { switch: 'spine2' } }
+      - { targets: [ 'clab-dc-ls-leaf1:9100' ], labels: { switch: 'leaf1' } }
+      - { targets: [ 'clab-dc-ls-leaf2:9100' ], labels: { switch: 'leaf2' } }
+      - { targets: [ 'clab-dc-ls-leaf3:9100' ], labels: { switch: 'leaf3' } }
+      - { targets: [ 'clab-dc-ls-leaf4:9100' ], labels: { switch: 'leaf4' } }
