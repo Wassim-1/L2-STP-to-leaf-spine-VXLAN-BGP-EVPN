@@ -523,7 +523,7 @@ aussi les images et imposerait un nouveau téléchargement.
 | Fichier ou dossier                 | Contenu                                                    |
 |------------------------------------|------------------------------------------------------------|
 | `conception.pdf` | Exigences, architectures A et B, adressage, flux, pannes   |
-| `RapportFinal_Projet7.pdf` | Rapport final : réalisation, résultats des mesures, analyse |
+| `rapport_final.pdf` | Rapport final : réalisation, résultats des mesures, analyse |
 | `l2.clab.yml`, `l2.sh` | Architecture A : topologie, ponts STP, VLAN, passerelles   |
 | `leaf_spine.clab.yml`, `leaf_spine.sh` | Architecture B : topologie, VXLAN, VRF, passerelle anycast |
 | `configs/` | Configuration FRR de chaque spine et leaf (eBGP, EVPN, BFD) |
