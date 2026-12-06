@@ -210,7 +210,7 @@ leaf1 à leaf4 et les serveurs client1 à client8, tous préfixés par `clab-dc-
 
 `leaf_spine.sh` crée ce que FRR ne crée pas : la MTU de 9000 octets de l'underlay, les
 ponts, les tunnels VXLAN, les VRF, les passerelles anycast et les adresses des serveurs.
-Il dure environ 30 secondes sous Linux, 3 à 4 minutes sous Windows. Il faut le relancer
+Il dure 3 à 4 minutes sous Windows, moins sous Linux. Il faut le relancer
 après chaque nouveau déploiement.
 
 `verif_evpn.sh` contrôle l'underlay (sessions eBGP, BFD, ECMP), la connectivité dans un
@@ -258,7 +258,7 @@ bash scripts/demo_s8.sh
 
 Une ligne s'affiche chaque seconde : sessions BGP de leaf1 (2 / 2 puis 1 / 2), nombre
 de chemins ECMP vers leaf4, débit TCP et réponses par seconde de chaque flux de ping.
-Le script se termine sur un bilan : 3 flux sur 5 environ sont touchés (ceux qui
+Le script se termine sur un bilan : 3 ou 4 flux sur 5 sont touchés (ceux qui
 passaient par spine1), pendant 0,3 à 0,4 s, le débit TCP reste proche de 400 Mbit/s,
 puis le verdict en vert « panne absorbée sans interruption notable ».
 
